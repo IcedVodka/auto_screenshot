@@ -53,6 +53,7 @@ class AutoScreenshotApp:
         return {
             "output_dir": tk.StringVar(value=self.settings["output_dir"]),
             "name_format": tk.StringVar(value=self.settings["name_format"]),
+            "capture_scope": tk.StringVar(value=self.settings.get("capture_scope", "primary")),
             "interval_h": tk.IntVar(value=hours),
             "interval_m": tk.IntVar(value=minutes),
             "interval_s": tk.IntVar(value=seconds),
@@ -77,6 +78,7 @@ class AutoScreenshotApp:
         return {
             "output_dir": self.vars["output_dir"].get().strip(),
             "name_format": self.vars["name_format"].get().strip(),
+            "capture_scope": self.vars["capture_scope"].get(),
             "interval_sec": self._interval_seconds(),
             "image_format": self.vars["image_format"].get(),
             "quality": int(self.vars["quality"].get()),

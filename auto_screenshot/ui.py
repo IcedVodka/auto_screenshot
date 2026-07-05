@@ -7,6 +7,9 @@ from .constants import (
     L_AUTO_CAPTURE,
     L_AUTO_START,
     L_CAPTURE_NOW,
+    L_CAPTURE_SCOPE,
+    L_SCOPE_PRIMARY,
+    L_SCOPE_ALL,
     L_FORMAT,
     L_GRAY,
     L_HELP_TEXT,
@@ -98,6 +101,17 @@ class UIBuilder:
         self.spin_m.grid(row=0, column=2)
         ttk.Label(interval_frame, text=":").grid(row=0, column=3)
         self.spin_s.grid(row=0, column=4)
+
+        row += 1
+        ttk.Label(main, text=L_CAPTURE_SCOPE).grid(row=row, column=0, sticky="w", pady=(8, 0))
+        self.scope_select = ttk.Combobox(
+            main,
+            textvariable=self.vars["capture_scope"],
+            values=["primary", "all"],
+            state="readonly",
+            width=12,
+        )
+        self.scope_select.grid(row=row, column=1, sticky="w", padx=(6, 0), pady=(8, 0))
 
         row += 1
         ttk.Label(main, text=L_FORMAT).grid(row=row, column=0, sticky="w", pady=(8, 0))

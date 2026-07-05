@@ -39,20 +39,28 @@ class CaptureEngine:
             self.status_callback(text)
 
     def grab_screen(self):
-        """Capture the full screen, preferring mss over Pillow."""
+        """Capture the screen based on the selected scope, preferring mss over Pillow."""
+        scope = self.vars.get("capture_scope", "all")
+        capture_all = scope != "primary"
+
         if MSS_AVAILABLE:
             with mss.mss() as sct:
-                monitor = sct.monitors[0]
+                if capture_all:
+                    monitor = sct.monitors[0]
+                else:
+                    monitor = sct.monitors[1] if len(sct.monitors) > 1 else sct.monitors[0]
                 shot = sct.grab(monitor)
                 return Image.frombytes("RGB", shot.size, shot.rgb)
 
         if not PIL_AVAILABLE:
             raise RuntimeError("Pillow not installed.")
 
-        try:
-            return ImageGrab.grab(all_screens=True)
-        except TypeError:
-            return ImageGrab.grab()
+        if capture_all:
+            try:
+                return ImageGrab.grab(all_screens=True)
+            except TypeError:
+                return ImageGrab.grab()
+        return ImageGrab.grab()
 
     def save_image(self, img, path, fmt):
         """Save an image to disk in the requested format."""

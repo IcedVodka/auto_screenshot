@@ -13,6 +13,7 @@
 - **多种输出格式**：JPG、PNG、BMP。
 - **JPG 质量调节**：1–100 可调，支持灰度模式。
 - **空闲检测**：检测到用户长时间无键盘/鼠标操作时自动跳过截图。
+- **截图范围**：可选择仅截取主屏或截取所有屏幕。
 - **相似图跳过**：与上一张保存的截图进行像素级比对，相似度达到阈值时跳过保存。
 - **系统托盘**：关闭窗口时可最小化到托盘，托盘菜单支持显示/截图/开始/停止/退出。
 - **开机自启**：通过 Windows 注册表实现。
@@ -121,6 +122,7 @@ git push origin v1.0.0
   "output_dir": "C:\\Users\\YourName\\Pictures\\AutoScreenshots",
   "name_format": "%Y-%M-%D\\%Y-%M-%D %H-%N-%S",
   "interval_sec": 180,
+  "capture_scope": "primary",
   "image_format": "JPG",
   "quality": 50,
   "grayscale": false,

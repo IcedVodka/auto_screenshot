@@ -11,6 +11,7 @@ DEFAULT_SETTINGS = {
     "output_dir": "E:/本机文件/截图",
     "name_format": "%Y-%M-%D\\%Y-%M-%D %H-%N-%S",
     "interval_sec": 180,
+    "capture_scope": "primary",
     "image_format": "JPG",
     "quality": 50,
     "grayscale": False,
