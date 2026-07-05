@@ -88,8 +88,21 @@ python -m auto_screenshot
 
 ```bash
 pip install pyinstaller
-pyinstaller -w -F auto_screenshot.py
+pyinstaller -w -F --hidden-import auto_screenshot.app auto_screenshot.py
 ```
+
+### 方式四：使用 GitHub Actions 自动构建 Release
+
+本仓库已配置 GitHub Actions 工作流（`.github/workflows/release.yml`），推送 tag 后会自动在 Windows 环境下打包 exe 并发布到 Release。
+
+创建并推送 tag：
+
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+或者进入 GitHub 仓库页面，点击 **Actions → Build and Release → Run workflow** 手动触发。
 
 ---
 

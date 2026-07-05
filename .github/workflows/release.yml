@@ -1,0 +1,59 @@
+name: Build and Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version tag (e.g., v1.0.0)"
+        required: true
+        default: "v1.0.0"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install Pillow pystray mss pyinstaller
+
+      - name: Build executable with PyInstaller
+        run: |
+          pyinstaller -w -F --name AutoScreenshot `
+            --hidden-import auto_screenshot.app `
+            --hidden-import auto_screenshot.capture `
+            --hidden-import auto_screenshot.config `
+            --hidden-import auto_screenshot.constants `
+            --hidden-import auto_screenshot.tray `
+            --hidden-import auto_screenshot.ui `
+            --hidden-import auto_screenshot.utils `
+            auto_screenshot.py
+
+      - name: Verify build output
+        run: |
+          ls dist/
+
+      - name: Create GitHub Release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if ("${{ github.event_name }}" -eq "workflow_dispatch") {
+            $tag = "${{ github.event.inputs.version }}"
+          } else {
+            $tag = "${{ github.ref_name }}"
+          }
+          gh release create $tag "dist/AutoScreenshot.exe" --generate-notes --title "AutoScreenshot $tag"
