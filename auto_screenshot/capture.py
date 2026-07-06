@@ -1,6 +1,6 @@
 """Screen capture and image persistence logic."""
 
-import os
+import pathlib
 import threading
 
 import tkinter as tk
@@ -64,7 +64,7 @@ class CaptureEngine:
 
     def save_image(self, img, path, fmt):
         """Save an image to disk in the requested format."""
-        os.makedirs(os.path.dirname(path), exist_ok=True)
+        pathlib.Path(path).parent.mkdir(parents=True, exist_ok=True)
         if fmt == "JPG":
             img = img.convert("RGB")
             quality = int(self.vars["quality"].get())
@@ -116,7 +116,7 @@ class CaptureEngine:
         if not output_dir:
             self._status("Output path is empty.")
             return
-        os.makedirs(output_dir, exist_ok=True)
+        pathlib.Path(output_dir).mkdir(parents=True, exist_ok=True)
 
         if self.should_skip_idle():
             self._status("已跳过")
