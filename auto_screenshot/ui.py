@@ -71,6 +71,7 @@ class UIBuilder:
             main,
             textvariable=self.vars["name_format"],
             values=[
+                "%Y\\%Y%M\\%Y-%M-%D\\%Y-%M-%D %H-%N-%S-xxx",
                 "%Y-%M-%D\\%Y-%M-%D %H-%N-%S",
                 "%Y-%M-%D %H-%N-%S",
                 "%Y-%M-%D\\%H-%N-%S",

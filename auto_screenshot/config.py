@@ -9,7 +9,7 @@ from .utils import default_output_dir, read_startup_enabled
 
 DEFAULT_SETTINGS = {
     "output_dir": "E:/本机文件/截图",
-    "name_format": "%Y-%M-%D\\%Y-%M-%D %H-%N-%S",
+    "name_format": "%Y\\%Y%M\\%Y-%M-%D\\%Y-%M-%D %H-%N-%S-xxx",
     "interval_sec": 180,
     "capture_scope": "primary",
     "image_format": "JPG",
