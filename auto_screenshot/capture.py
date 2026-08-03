@@ -40,7 +40,7 @@ class CaptureEngine:
 
     def grab_screen(self):
         """Capture the screen based on the selected scope, preferring mss over Pillow."""
-        scope = self.vars.get("capture_scope", "all")
+        scope = self.vars["capture_scope"].get()
         capture_all = scope != "primary"
 
         if MSS_AVAILABLE:
